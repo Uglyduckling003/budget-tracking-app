@@ -1,9 +1,5 @@
 {
-<<<<<<< HEAD
   "name": "budget_tracker",
-=======
-  "name": "budget-tracking-app",
->>>>>>> origin/main
   "version": "0.1.0",
   "private": true,
   "scripts": {
