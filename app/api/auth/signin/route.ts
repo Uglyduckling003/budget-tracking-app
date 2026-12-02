@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
+
 export async function POST(request: Request) {
+    
     let body;
     try {
         body = await request.json();
