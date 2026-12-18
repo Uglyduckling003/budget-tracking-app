@@ -28,10 +28,12 @@ export type AggregateBudgetAccount = {
 
 export type BudgetAccountAvgAggregateOutputType = {
   amount: number | null
+  currentBalanceMinor: number | null
 }
 
 export type BudgetAccountSumAggregateOutputType = {
   amount: number | null
+  currentBalanceMinor: number | null
 }
 
 export type BudgetAccountMinAggregateOutputType = {
@@ -39,6 +41,7 @@ export type BudgetAccountMinAggregateOutputType = {
   name: string | null
   currency: string | null
   amount: number | null
+  currentBalanceMinor: number | null
   createdAt: Date | null
 }
 
@@ -47,6 +50,7 @@ export type BudgetAccountMaxAggregateOutputType = {
   name: string | null
   currency: string | null
   amount: number | null
+  currentBalanceMinor: number | null
   createdAt: Date | null
 }
 
@@ -55,6 +59,7 @@ export type BudgetAccountCountAggregateOutputType = {
   name: number
   currency: number
   amount: number
+  currentBalanceMinor: number
   createdAt: number
   _all: number
 }
@@ -62,10 +67,12 @@ export type BudgetAccountCountAggregateOutputType = {
 
 export type BudgetAccountAvgAggregateInputType = {
   amount?: true
+  currentBalanceMinor?: true
 }
 
 export type BudgetAccountSumAggregateInputType = {
   amount?: true
+  currentBalanceMinor?: true
 }
 
 export type BudgetAccountMinAggregateInputType = {
@@ -73,6 +80,7 @@ export type BudgetAccountMinAggregateInputType = {
   name?: true
   currency?: true
   amount?: true
+  currentBalanceMinor?: true
   createdAt?: true
 }
 
@@ -81,6 +89,7 @@ export type BudgetAccountMaxAggregateInputType = {
   name?: true
   currency?: true
   amount?: true
+  currentBalanceMinor?: true
   createdAt?: true
 }
 
@@ -89,6 +98,7 @@ export type BudgetAccountCountAggregateInputType = {
   name?: true
   currency?: true
   amount?: true
+  currentBalanceMinor?: true
   createdAt?: true
   _all?: true
 }
@@ -184,6 +194,7 @@ export type BudgetAccountGroupByOutputType = {
   name: string
   currency: string
   amount: number
+  currentBalanceMinor: number
   createdAt: Date
   _count: BudgetAccountCountAggregateOutputType | null
   _avg: BudgetAccountAvgAggregateOutputType | null
@@ -215,7 +226,9 @@ export type BudgetAccountWhereInput = {
   name?: Prisma.StringFilter<"BudgetAccount"> | string
   currency?: Prisma.StringFilter<"BudgetAccount"> | string
   amount?: Prisma.IntFilter<"BudgetAccount"> | number
+  currentBalanceMinor?: Prisma.IntFilter<"BudgetAccount"> | number
   createdAt?: Prisma.DateTimeFilter<"BudgetAccount"> | Date | string
+  transactions?: Prisma.TransactionListRelationFilter
 }
 
 export type BudgetAccountOrderByWithRelationInput = {
@@ -223,7 +236,9 @@ export type BudgetAccountOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  currentBalanceMinor?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  transactions?: Prisma.TransactionOrderByRelationAggregateInput
 }
 
 export type BudgetAccountWhereUniqueInput = Prisma.AtLeast<{
@@ -234,7 +249,9 @@ export type BudgetAccountWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"BudgetAccount"> | string
   currency?: Prisma.StringFilter<"BudgetAccount"> | string
   amount?: Prisma.IntFilter<"BudgetAccount"> | number
+  currentBalanceMinor?: Prisma.IntFilter<"BudgetAccount"> | number
   createdAt?: Prisma.DateTimeFilter<"BudgetAccount"> | Date | string
+  transactions?: Prisma.TransactionListRelationFilter
 }, "id">
 
 export type BudgetAccountOrderByWithAggregationInput = {
@@ -242,6 +259,7 @@ export type BudgetAccountOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  currentBalanceMinor?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.BudgetAccountCountOrderByAggregateInput
   _avg?: Prisma.BudgetAccountAvgOrderByAggregateInput
@@ -258,6 +276,7 @@ export type BudgetAccountScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"BudgetAccount"> | string
   currency?: Prisma.StringWithAggregatesFilter<"BudgetAccount"> | string
   amount?: Prisma.IntWithAggregatesFilter<"BudgetAccount"> | number
+  currentBalanceMinor?: Prisma.IntWithAggregatesFilter<"BudgetAccount"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BudgetAccount"> | Date | string
 }
 
@@ -266,7 +285,9 @@ export type BudgetAccountCreateInput = {
   name: string
   currency: string
   amount: number
+  currentBalanceMinor?: number
   createdAt?: Date | string
+  transactions?: Prisma.TransactionCreateNestedManyWithoutBudgetAccountInput
 }
 
 export type BudgetAccountUncheckedCreateInput = {
@@ -274,7 +295,9 @@ export type BudgetAccountUncheckedCreateInput = {
   name: string
   currency: string
   amount: number
+  currentBalanceMinor?: number
   createdAt?: Date | string
+  transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutBudgetAccountInput
 }
 
 export type BudgetAccountUpdateInput = {
@@ -282,7 +305,9 @@ export type BudgetAccountUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
+  currentBalanceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transactions?: Prisma.TransactionUpdateManyWithoutBudgetAccountNestedInput
 }
 
 export type BudgetAccountUncheckedUpdateInput = {
@@ -290,7 +315,9 @@ export type BudgetAccountUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
+  currentBalanceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transactions?: Prisma.TransactionUncheckedUpdateManyWithoutBudgetAccountNestedInput
 }
 
 export type BudgetAccountCreateManyInput = {
@@ -298,6 +325,7 @@ export type BudgetAccountCreateManyInput = {
   name: string
   currency: string
   amount: number
+  currentBalanceMinor?: number
   createdAt?: Date | string
 }
 
@@ -306,6 +334,7 @@ export type BudgetAccountUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
+  currentBalanceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -314,6 +343,7 @@ export type BudgetAccountUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
+  currentBalanceMinor?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -322,11 +352,13 @@ export type BudgetAccountCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  currentBalanceMinor?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type BudgetAccountAvgOrderByAggregateInput = {
   amount?: Prisma.SortOrder
+  currentBalanceMinor?: Prisma.SortOrder
 }
 
 export type BudgetAccountMaxOrderByAggregateInput = {
@@ -334,6 +366,7 @@ export type BudgetAccountMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  currentBalanceMinor?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -342,11 +375,18 @@ export type BudgetAccountMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  currentBalanceMinor?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type BudgetAccountSumOrderByAggregateInput = {
   amount?: Prisma.SortOrder
+  currentBalanceMinor?: Prisma.SortOrder
+}
+
+export type BudgetAccountScalarRelationFilter = {
+  is?: Prisma.BudgetAccountWhereInput
+  isNot?: Prisma.BudgetAccountWhereInput
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -357,6 +397,101 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type BudgetAccountCreateNestedOneWithoutTransactionsInput = {
+  create?: Prisma.XOR<Prisma.BudgetAccountCreateWithoutTransactionsInput, Prisma.BudgetAccountUncheckedCreateWithoutTransactionsInput>
+  connectOrCreate?: Prisma.BudgetAccountCreateOrConnectWithoutTransactionsInput
+  connect?: Prisma.BudgetAccountWhereUniqueInput
+}
+
+export type BudgetAccountUpdateOneRequiredWithoutTransactionsNestedInput = {
+  create?: Prisma.XOR<Prisma.BudgetAccountCreateWithoutTransactionsInput, Prisma.BudgetAccountUncheckedCreateWithoutTransactionsInput>
+  connectOrCreate?: Prisma.BudgetAccountCreateOrConnectWithoutTransactionsInput
+  upsert?: Prisma.BudgetAccountUpsertWithoutTransactionsInput
+  connect?: Prisma.BudgetAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BudgetAccountUpdateToOneWithWhereWithoutTransactionsInput, Prisma.BudgetAccountUpdateWithoutTransactionsInput>, Prisma.BudgetAccountUncheckedUpdateWithoutTransactionsInput>
+}
+
+export type BudgetAccountCreateWithoutTransactionsInput = {
+  id?: string
+  name: string
+  currency: string
+  amount: number
+  currentBalanceMinor?: number
+  createdAt?: Date | string
+}
+
+export type BudgetAccountUncheckedCreateWithoutTransactionsInput = {
+  id?: string
+  name: string
+  currency: string
+  amount: number
+  currentBalanceMinor?: number
+  createdAt?: Date | string
+}
+
+export type BudgetAccountCreateOrConnectWithoutTransactionsInput = {
+  where: Prisma.BudgetAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.BudgetAccountCreateWithoutTransactionsInput, Prisma.BudgetAccountUncheckedCreateWithoutTransactionsInput>
+}
+
+export type BudgetAccountUpsertWithoutTransactionsInput = {
+  update: Prisma.XOR<Prisma.BudgetAccountUpdateWithoutTransactionsInput, Prisma.BudgetAccountUncheckedUpdateWithoutTransactionsInput>
+  create: Prisma.XOR<Prisma.BudgetAccountCreateWithoutTransactionsInput, Prisma.BudgetAccountUncheckedCreateWithoutTransactionsInput>
+  where?: Prisma.BudgetAccountWhereInput
+}
+
+export type BudgetAccountUpdateToOneWithWhereWithoutTransactionsInput = {
+  where?: Prisma.BudgetAccountWhereInput
+  data: Prisma.XOR<Prisma.BudgetAccountUpdateWithoutTransactionsInput, Prisma.BudgetAccountUncheckedUpdateWithoutTransactionsInput>
+}
+
+export type BudgetAccountUpdateWithoutTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  currentBalanceMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type BudgetAccountUncheckedUpdateWithoutTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  currentBalanceMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type BudgetAccountCountOutputType
+ */
+
+export type BudgetAccountCountOutputType = {
+  transactions: number
+}
+
+export type BudgetAccountCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  transactions?: boolean | BudgetAccountCountOutputTypeCountTransactionsArgs
+}
+
+/**
+ * BudgetAccountCountOutputType without action
+ */
+export type BudgetAccountCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BudgetAccountCountOutputType
+   */
+  select?: Prisma.BudgetAccountCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * BudgetAccountCountOutputType without action
+ */
+export type BudgetAccountCountOutputTypeCountTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TransactionWhereInput
+}
 
 
 export type BudgetAccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -364,7 +499,10 @@ export type BudgetAccountSelect<ExtArgs extends runtime.Types.Extensions.Interna
   name?: boolean
   currency?: boolean
   amount?: boolean
+  currentBalanceMinor?: boolean
   createdAt?: boolean
+  transactions?: boolean | Prisma.BudgetAccount$transactionsArgs<ExtArgs>
+  _count?: boolean | Prisma.BudgetAccountCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["budgetAccount"]>
 
 export type BudgetAccountSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -372,6 +510,7 @@ export type BudgetAccountSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   name?: boolean
   currency?: boolean
   amount?: boolean
+  currentBalanceMinor?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["budgetAccount"]>
 
@@ -380,6 +519,7 @@ export type BudgetAccountSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   name?: boolean
   currency?: boolean
   amount?: boolean
+  currentBalanceMinor?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["budgetAccount"]>
 
@@ -388,19 +528,29 @@ export type BudgetAccountSelectScalar = {
   name?: boolean
   currency?: boolean
   amount?: boolean
+  currentBalanceMinor?: boolean
   createdAt?: boolean
 }
 
-export type BudgetAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "currency" | "amount" | "createdAt", ExtArgs["result"]["budgetAccount"]>
+export type BudgetAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "currency" | "amount" | "currentBalanceMinor" | "createdAt", ExtArgs["result"]["budgetAccount"]>
+export type BudgetAccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  transactions?: boolean | Prisma.BudgetAccount$transactionsArgs<ExtArgs>
+  _count?: boolean | Prisma.BudgetAccountCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type BudgetAccountIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type BudgetAccountIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $BudgetAccountPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "BudgetAccount"
-  objects: {}
+  objects: {
+    transactions: Prisma.$TransactionPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
     currency: string
     amount: number
+    currentBalanceMinor: number
     createdAt: Date
   }, ExtArgs["result"]["budgetAccount"]>
   composites: {}
@@ -796,6 +946,7 @@ readonly fields: BudgetAccountFieldRefs;
  */
 export interface Prisma__BudgetAccountClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  transactions<T extends Prisma.BudgetAccount$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BudgetAccount$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -829,6 +980,7 @@ export interface BudgetAccountFieldRefs {
   readonly name: Prisma.FieldRef<"BudgetAccount", 'String'>
   readonly currency: Prisma.FieldRef<"BudgetAccount", 'String'>
   readonly amount: Prisma.FieldRef<"BudgetAccount", 'Int'>
+  readonly currentBalanceMinor: Prisma.FieldRef<"BudgetAccount", 'Int'>
   readonly createdAt: Prisma.FieldRef<"BudgetAccount", 'DateTime'>
 }
     
@@ -846,6 +998,10 @@ export type BudgetAccountFindUniqueArgs<ExtArgs extends runtime.Types.Extensions
    * Omit specific fields from the BudgetAccount
    */
   omit?: Prisma.BudgetAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetAccountInclude<ExtArgs> | null
   /**
    * Filter, which BudgetAccount to fetch.
    */
@@ -865,6 +1021,10 @@ export type BudgetAccountFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Ext
    */
   omit?: Prisma.BudgetAccountOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetAccountInclude<ExtArgs> | null
+  /**
    * Filter, which BudgetAccount to fetch.
    */
   where: Prisma.BudgetAccountWhereUniqueInput
@@ -882,6 +1042,10 @@ export type BudgetAccountFindFirstArgs<ExtArgs extends runtime.Types.Extensions.
    * Omit specific fields from the BudgetAccount
    */
   omit?: Prisma.BudgetAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetAccountInclude<ExtArgs> | null
   /**
    * Filter, which BudgetAccount to fetch.
    */
@@ -931,6 +1095,10 @@ export type BudgetAccountFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Exte
    */
   omit?: Prisma.BudgetAccountOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetAccountInclude<ExtArgs> | null
+  /**
    * Filter, which BudgetAccount to fetch.
    */
   where?: Prisma.BudgetAccountWhereInput
@@ -978,6 +1146,10 @@ export type BudgetAccountFindManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the BudgetAccount
    */
   omit?: Prisma.BudgetAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetAccountInclude<ExtArgs> | null
   /**
    * Filter, which BudgetAccounts to fetch.
    */
@@ -1027,6 +1199,10 @@ export type BudgetAccountCreateArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   omit?: Prisma.BudgetAccountOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetAccountInclude<ExtArgs> | null
+  /**
    * The data needed to create a BudgetAccount.
    */
   data: Prisma.XOR<Prisma.BudgetAccountCreateInput, Prisma.BudgetAccountUncheckedCreateInput>
@@ -1074,6 +1250,10 @@ export type BudgetAccountUpdateArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the BudgetAccount
    */
   omit?: Prisma.BudgetAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetAccountInclude<ExtArgs> | null
   /**
    * The data needed to update a BudgetAccount.
    */
@@ -1141,6 +1321,10 @@ export type BudgetAccountUpsertArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   omit?: Prisma.BudgetAccountOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetAccountInclude<ExtArgs> | null
+  /**
    * The filter to search for the BudgetAccount to update in case it exists.
    */
   where: Prisma.BudgetAccountWhereUniqueInput
@@ -1167,6 +1351,10 @@ export type BudgetAccountDeleteArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   omit?: Prisma.BudgetAccountOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetAccountInclude<ExtArgs> | null
+  /**
    * Filter which BudgetAccount to delete.
    */
   where: Prisma.BudgetAccountWhereUniqueInput
@@ -1187,6 +1375,30 @@ export type BudgetAccountDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
+ * BudgetAccount.transactions
+ */
+export type BudgetAccount$transactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Transaction
+   */
+  select?: Prisma.TransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Transaction
+   */
+  omit?: Prisma.TransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TransactionInclude<ExtArgs> | null
+  where?: Prisma.TransactionWhereInput
+  orderBy?: Prisma.TransactionOrderByWithRelationInput | Prisma.TransactionOrderByWithRelationInput[]
+  cursor?: Prisma.TransactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TransactionScalarFieldEnum | Prisma.TransactionScalarFieldEnum[]
+}
+
+/**
  * BudgetAccount without action
  */
 export type BudgetAccountDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1198,4 +1410,8 @@ export type BudgetAccountDefaultArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the BudgetAccount
    */
   omit?: Prisma.BudgetAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetAccountInclude<ExtArgs> | null
 }

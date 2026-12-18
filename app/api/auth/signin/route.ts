@@ -1,10 +1,16 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
+import {
+    createSessionToken,
+    COOKIE_NAME,
+    SESSION_DURATION,
+} from "@/src/auth";
 
 export async function POST(request: Request) {
-    
+
     let body;
+    //parse the request body as JSON and handle any errors
     try {
         body = await request.json();
     } catch {
@@ -13,9 +19,9 @@ export async function POST(request: Request) {
             { status: 400 }
         )
     }
-
+    //Etract login details
     const { email, password } = body ?? {};
-
+    //validate input
     if (
         typeof email !== "string" ||
         typeof password !== "string" ||
@@ -23,7 +29,7 @@ export async function POST(request: Request) {
         !password
     ) {
         return NextResponse.json(
-            { error: "Name, email, and password are required" },
+            { error: "Email and password are required" },
             { status: 400 }
         );
     }
@@ -31,6 +37,7 @@ export async function POST(request: Request) {
     const cleanEmail = email.trim().toLowerCase();
 
     try {
+        //find user
         const user = await prisma.user.findUnique({
             where: {
                 email: cleanEmail
@@ -39,9 +46,12 @@ export async function POST(request: Request) {
 
 
         if (!user || !user.passwordHash) {
-            return { success: false, error: 'Invalid email or password.' };
+            return NextResponse.json(
+                { error: 'Invalid email or password.' },
+                { status: 401 }
+            );
         }
-
+        //verify password
         const isPasswordValid = await bcrypt.compare(
             password,
             user.passwordHash
@@ -52,18 +62,36 @@ export async function POST(request: Request) {
                 { status: 401 }
             );
         }
-        return NextResponse.json(
+        // 1. Generate JWT
+        const token = await createSessionToken({
+            id: user.id,
+            email: user.email,
+        });
+
+        // 2. Create the successful login response
+        const response = NextResponse.json(
             {
                 message: "Login successful",
                 user: {
                     id: user.id,
                     userName: user.name,
-                    email: user.email
-                }
+                    email: user.email,
+                },
             },
             { status: 200 }
         );
 
+        // 3. Store JWT in an HttpOnly cookie
+        response.cookies.set(COOKIE_NAME, token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            path: "/",
+            maxAge: SESSION_DURATION,
+        });
+
+        // 4. Return the response
+        return response;
 
     } catch (error) {
         console.error("Login failed:", error);

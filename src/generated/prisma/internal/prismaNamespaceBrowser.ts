@@ -52,7 +52,8 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
-  BudgetAccount: 'BudgetAccount'
+  BudgetAccount: 'BudgetAccount',
+  Transaction: 'Transaction'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -88,10 +89,24 @@ export const BudgetAccountScalarFieldEnum = {
   name: 'name',
   currency: 'currency',
   amount: 'amount',
+  currentBalanceMinor: 'currentBalanceMinor',
   createdAt: 'createdAt'
 } as const
 
 export type BudgetAccountScalarFieldEnum = (typeof BudgetAccountScalarFieldEnum)[keyof typeof BudgetAccountScalarFieldEnum]
+
+
+export const TransactionScalarFieldEnum = {
+  id: 'id',
+  BudgetAccountId: 'BudgetAccountId',
+  type: 'type',
+  accountMinor: 'accountMinor',
+  description: 'description',
+  balanceAfterMinor: 'balanceAfterMinor',
+  createdAt: 'createdAt'
+} as const
+
+export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
 
 
 export const SortOrder = {

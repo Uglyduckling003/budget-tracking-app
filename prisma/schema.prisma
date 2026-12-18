@@ -7,6 +7,8 @@ datasource db {
   provider = "postgresql"
 }
 
+
+
 model User {
   id           String   @id @default(uuid()) @db.Uuid
   name         String
@@ -19,9 +21,30 @@ model User {
 }
 
 model BudgetAccount{
-    id                    String@id @default(uuid()) @db.Uuid
+    id                    String        @id @default(uuid()) @db.Uuid
     name                  String
     currency              String
     amount                Int
-    createdAt    DateTime @default(now())
+    currentBalanceMinor   Int           @default(0)
+    createdAt             DateTime      @default(now())
+    transactions          Transaction[]
 }
+
+enum  TransactionType{
+  INCOME
+  EXPENSE
+}
+
+model Transaction{
+  id                    String          @id @default(uuid()) @db.Uuid
+  BudgetAccountId       String          @db.Uuid
+  type                  TransactionType
+  accountMinor          Int
+  description           String
+  balanceAfterMinor     Int
+  createdAt             DateTime        @default(now())  
+  budgetAccount         BudgetAccount   @relation(fields: [BudgetAccountId], references:[id])
+
+  @@index([BudgetAccountId])
+} 
+

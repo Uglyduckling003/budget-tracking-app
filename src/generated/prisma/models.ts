@@ -10,4 +10,5 @@
  */
 export type * from './models/User'
 export type * from './models/BudgetAccount'
+export type * from './models/Transaction'
 export type * from './commonInputTypes'
